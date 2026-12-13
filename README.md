@@ -10,7 +10,7 @@ Group related emails and summarize each group locally with Qwen3 8B and Ollama. 
 
 ## Manual installation
 
-Download this repository using **Code → Download ZIP**, extract it, and open a terminal in the extracted folder containing `requirements.txt`. If you have Git, you can instead run:
+[Download the ZIP](https://github.com/Falentier/vannessplus-advanced/archive/refs/heads/main.zip), extract it, and open a terminal in the extracted folder containing `requirements.txt`. If you have Git, you can clone the repository.
 
 ```sh
 git clone https://github.com/Falentier/vannessplus-advanced.git
@@ -19,7 +19,7 @@ cd vannessplus-advanced
 
 ### Windows PowerShell
 
-Run these commands from the project folder:
+Run the commands one at a time from the project folder. If a command fails, see [Troubleshooting](#troubleshooting) before moving to the next one.
 
 ```powershell
 python --version
@@ -27,11 +27,12 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -B -X utf8 -m unittest discover
 
+ollama list
 ollama pull qwen3:8b
 .\.venv\Scripts\python.exe -X utf8 assistant.py
 ```
 
-Calling the virtual environment's Python directly works without changing PowerShell's script execution policy. The optional Windows shortcut `.\deploy.cmd` performs setup and the offline tests. After setup, `.\run.cmd` runs the demo.
+Calling the virtual environment's Python directly works without changing PowerShell's script execution policy. The optional Windows shortcut `.\deploy.cmd` requires Ollama to be running. It checks or downloads the model, installs the dependencies, and runs the offline tests. After setup, `.\run.cmd` runs the demo.
 
 ### macOS or Linux
 
@@ -41,19 +42,22 @@ python3 -m venv .venv
 ./.venv/bin/python -m pip install -r requirements.txt
 ./.venv/bin/python -B -X utf8 -m unittest discover
 
+ollama list
 ollama pull qwen3:8b
 ./.venv/bin/python -X utf8 assistant.py
 ```
 
 If `python3 --version` shows an older Python, use the command for your installed Python 3.12 or newer, such as `python3.12`, to create the environment.
 
-The tests use mocked model responses and can run before Ollama is set up. The final command runs live inference on built-in synthetic emails. It should print separate **AI Engineer** and **Sales & Marketing Trainee** schedules in Bangkok time. You can run the demo without email credentials.
+The manual test command should run 30 tests and end with `OK`. It uses mocked model responses and can run before Ollama is set up. An empty model list from `ollama list` is normal before the first download.
+
+After the pull, the final command runs live inference on built-in synthetic emails. Allow time for Ollama to load the model and generate the output. It should print separate **AI Engineer** and **Sales & Marketing Trainee** schedules in Bangkok time. The demo uses no email credentials.
 
 ## Use your own emails
 
 ### Exported email files
 
-Place the files in one directory. The assistant reads the `*.eml` files directly inside that directory.
+Export the original messages as `.eml` files and place them in one directory. The assistant reads the `*.eml` files directly inside that directory and skips subfolders. If you create test emails by hand, save them as UTF-8 without a byte-order mark so the MIME reader can recognize the first email header.
 
 ```powershell
 # Windows PowerShell
@@ -101,7 +105,7 @@ IMAP opens `INBOX` read-only over TLS and fetches messages without marking them 
 | --- | --- |
 | `--mode retrieval` | Default. Group the inbox before summarizing. |
 | `--search ann` | Default retrieval backend. Use HNSW to find candidates, then rerank with exact cosine similarity. |
-| `--search exact` / `--search legacy` | Compare with exact search or the earlier TF-IDF method. |
+| `--search exact` / `--search legacy` | Compare with exact search or the earlier TF-IDF method in retrieval mode. |
 | `--mode ai` | Run the per-email baseline. With `--imap`, use `--db preview.sqlite` to name the local cache. |
 | `--poll 300` | Repeat an IMAP scan every five minutes. The minimum is 30 seconds. Press Ctrl+C to stop. Use the per-email baseline to reuse cached readings. |
 | `--help` | Show all command-line options. |
@@ -111,11 +115,12 @@ IMAP opens `INBOX` read-only over TLS and fetches messages without marking them 
 | Problem | What to try |
 | --- | --- |
 | Python is missing or too old | Check `python --version` on Windows or `python3 --version` on macOS or Linux. Install Python 3.12 or newer and reopen the terminal. |
+| `venv` or `ensurepip` is unavailable on Linux | Install the virtual environment package for your Python version using your distribution's package manager, such as `python3-venv` for the default Python on Debian or Ubuntu. Then run the environment creation command again. |
 | Dependencies are missing | Run the `pip install` command through the same virtual environment interpreter used for `assistant.py`. |
 | A copied environment fails to start | Rename `.venv` to `.venv-old` and run the manual setup again from the project folder. |
 | Ollama is unreachable | Start Ollama and run `ollama list` in the same terminal. The assistant uses `http://localhost:11434` by default. For a custom local port, set `$env:OLLAMA_HOST = "127.0.0.1:11500"` in PowerShell or `export OLLAMA_HOST=127.0.0.1:11500` on macOS or Linux, using your actual port. |
 | Qwen3 8B is missing | Run `ollama pull qwen3:8b` and confirm that `ollama list` shows it. |
-| The output says `Review required` | Check the source email for ambiguous, missing, or conflicting details before using the digest. |
+| The output says `Review required` | Check the source email for ambiguous, missing, or conflicting details, and confirm it is a valid MIME export. A one-shot run can print accepted summaries and still exit with code 1 when an email needs review. |
 
 ## How it works
 
