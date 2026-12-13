@@ -1,0 +1,8 @@
+[
+{"subject":"Re: Finch Studio update - 2027-02-01","body":"The review is complete. Release moves to Friday.","answer":{"kind":"general","topic":"Finch Studio","summary":"Release moved to Friday after review.","appointments":[]}},
+{"subject":"Interview Appointment for Sound Designer on 2 Feb 2027","body":"Kai at 10:30","answer":{"kind":"interview","topic":"Sound Designer","summary":"Kai · 2027-02-02 10:30","appointments":[{"name":"Kai","role":"Sound Designer","date":"2027-02-02","time":"10:30","evidence":"Kai at 10:30"}]}},
+{"subject":"รายงานทีมทองคำ","body":"ทีมทองคำปิดงานได้ 37 งาน","answer":{"kind":"general","topic":"ทีมทองคำ","summary":"ปิดงาน 37 งาน","appointments":[]}},
+{"subject":"นัดสัมภาษณ์ Ceramist วันที่ 3 กุมภาพันธ์ 2570","body":"สุรีย์ นัดเวลา 14:20","answer":{"kind":"interview","topic":"Ceramist","summary":"สุรีย์ · 2027-02-03 14:20","appointments":[{"name":"สุรีย์","role":"Ceramist","date":"2027-02-03","time":"14:20","evidence":"สุรีย์ นัดเวลา 14:20"}]}},
+{"subject":"Fwd: Cedar Bay status","body":"Please deliver 42 chairs tomorrow.","answer":{"kind":"general","topic":"Cedar Bay","summary":"Deliver 42 chairs tomorrow.","appointments":[]}},
+{"subject":"Interview Schedule for Curator on 4 Feb 2027","body":"Gita | Curator | 09:15","answer":{"kind":"interview","topic":"Curator","summary":"Gita · 2027-02-04 09:15","appointments":[{"name":"Gita","role":"Curator","date":"2027-02-04","time":"09:15","evidence":"Gita | Curator | 09:15"}]}}
+]

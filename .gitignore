@@ -1,0 +1,17 @@
+.venv/
+.venv-*/
+__pycache__/
+*.py[cod]
+*.sqlite*
+*.log
+*.eml
+routes.json
+.env
+.env.*
+!.env.example
+inbox/
+/docs/Gmail_Entity_ANN_TH.pdf
+/docs/Gmail_Grouping_Evaluation_TH.pdf
+/results/retrieval-checkpoint.json
+/results/mixed-inbox.json
+/results/hybrid-replay.json

@@ -1,0 +1,8 @@
+beautifulsoup4>=4.12,<5
+pydantic>=2.8,<3
+requests>=2.32,<3
+tzdata
+numpy>=1.24
+scipy>=1.10
+scikit-learn>=1.5,<2
+usearch>=2.26,<3

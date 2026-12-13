@@ -1,0 +1,14 @@
+[
+  ["hiring-ai","hr@example.test","Recruit AI Engineer - July","We have three open AI Engineer roles. Please shortlist five candidates by Monday."],
+  ["weather-bkk","forecast@example.test","Weather forecast for Bangkok - 2027-07-01","Bangkok expects 34 C with showers after 16:00."],
+  ["receipt-721","orders@example.test","NovaShop purchase receipt #721","Your payment of THB 850 for order 721 was received. No action needed."],
+  ["ad-nova","orders@example.test","NovaShop website sale","Website only promotion: save 20% on headphones with code SOUND."],
+  ["hiring-ai","hr@example.test","Re: Recruit AI Engineer - July","The AI Engineer shortlist is ready. Send it to the hiring panel on Friday."],
+  ["weather-cnx","forecast@example.test","Weather forecast for Chiang Mai - 2027-07-01","Chiang Mai will be sunny at 31 C."],
+  ["receipt-722","orders@example.test","NovaShop purchase receipt #722","We received THB 1200 for order 722. This receipt is for a keyboard."],
+  ["weather-bkk","forecast@example.test","Weather forecast for Bangkok - 2027-07-02","Bangkok forecast for Friday: 30 C and strong winds in the evening."],
+  ["hiring-ai-intern","hr@example.test","Recruit AI Engineer Intern - July","One internship is open. Send the posting to the university."],
+  ["ad-nova","orders@example.test","Re: NovaShop website sale","The SOUND discount is extended to Sunday. Visit our website for 20% off."],
+  ["receipt-721","orders@example.test","Re: NovaShop purchase receipt #721","A duplicate copy of the receipt for order 721 was sent to accounting."],
+  ["weather-cnx","forecast@example.test","Weather forecast for Chiang Mai - 2027-07-02","Chiang Mai will reach 32 C with light rain in the morning."]
+]

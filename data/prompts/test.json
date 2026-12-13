@@ -1,0 +1,14 @@
+[
+{"group":"Elm Library","subject":"Elm Library – weekly brief","body":"The team catalogued 328 books this week.","fact":"328"},
+{"group":"Elm Library","subject":"Fwd: Elm Library – weekly brief","body":"We still need 56 labels.","fact":"56"},
+{"group":"Elm Museum","subject":"Elm Museum – weekly brief","body":"Expect 680 visitors.","fact":"680"},
+{"group":"สายฝน","subject":"สรุปงานสายฝน รอบเช้า","body":"พิมพ์เอกสารได้ 174 ชุดแล้ว","fact":"174"},
+{"group":"สายฝน","subject":"สรุปงานสายฝน รอบบ่าย","body":"ส่งต่อให้ลูกค้า 152 ชุด","fact":"152"},
+{"group":"Lime Harbor","subject":"Lime Harbor / access","body":"Gate code changes on April 19.","fact":"19"},
+{"group":"Stage Manager","subject":"Interview Appointment for Stage Manager on 8 Apr 2027","body":"<table><tr><th>Name</th><th>Time</th></tr><tr><td>Rina</td><td>15:40</td></tr></table>","rows":[["Rina","Stage Manager","2027-04-08T15:40:00+07:00"]]},
+{"group":"Stage Manager","subject":"Re: Interview Appointment for Stage Manager on 9 Apr 2027","body":"Eli will join us at 9:25 AM.\n> Previous slot 10:00","rows":[["Eli","Stage Manager","2027-04-09T09:25:00+07:00"]]},
+{"group":"Assistant Stage Manager","subject":"Interview Schedule for Assistant Stage Manager on 8 Apr 2027","body":"Candidate\tTime\nPaz\t16:30","rows":[["Paz","Assistant Stage Manager","2027-04-08T16:30:00+07:00"]]},
+{"group":"Baker","subject":"สัมภาษณ์งาน Baker วันที่ 10 เมษายน 2570","body":"ผู้สมัครชื่อ ดวงใจ ตำแหน่ง Baker เวลา 08:15 น.","rows":[["ดวงใจ","Baker","2027-04-10T08:15:00+07:00"]]},
+{"group":"Baker","subject":"Interview Appointment for Baker on 11 Apr 2027","body":"Meet candidate Otis at noon (12:00 PM).","rows":[["Otis","Baker","2027-04-11T12:00:00+07:00"]]},
+{"group":"Editor","subject":"Interview Appointment for Editor on 12 Apr 2027","body":"Applicant | Position | Time\nDani | Editor | 17:05","rows":[["Dani","Editor","2027-04-12T17:05:00+07:00"]]}
+]
