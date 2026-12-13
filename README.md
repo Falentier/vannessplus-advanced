@@ -32,7 +32,7 @@ ollama pull qwen3:8b
 .\.venv\Scripts\python.exe -X utf8 assistant.py
 ```
 
-Calling the virtual environment's Python directly works without changing PowerShell's script execution policy. The optional Windows shortcut `.\deploy.cmd` requires Ollama to be running. It checks or downloads the model, installs the dependencies, and runs the offline tests. After setup, `.\run.cmd` runs the demo.
+Calling the virtual environment's Python directly works without changing PowerShell's script execution policy. The optional Windows shortcut `.\deploy.cmd` requires Ollama to be running. It checks or downloads the model before creating a new virtual environment, installing the dependencies, and running the offline tests. After setup, `.\run.cmd` runs the demo.
 
 ### macOS or Linux
 
@@ -51,13 +51,13 @@ If `python3 --version` shows an older Python, use the command for your installed
 
 The manual test command should run 30 tests and end with `OK`. It uses mocked model responses and can run before Ollama is set up. An empty model list from `ollama list` is normal before the first download.
 
-After the pull, the final command runs live inference on built-in synthetic emails. Allow time for Ollama to load the model and generate the output. It should print separate **AI Engineer** and **Sales & Marketing Trainee** schedules in Bangkok time. The demo uses no email credentials.
+After the pull, the final command runs live inference on built-in synthetic emails. The verified Windows run took about 27 seconds. The terminal may show no output while Ollama loads the model and generates the digest. It should print separate **AI Engineer** and **Sales & Marketing Trainee** schedules in Bangkok time. The demo uses no email credentials.
 
 ## Use your own emails
 
 ### Exported email files
 
-Export the original messages as `.eml` files and place them in one directory. The assistant reads the `*.eml` files directly inside that directory and skips subfolders. If you create test emails by hand, save them as UTF-8 without a byte-order mark so the MIME reader can recognize the first email header.
+Export the original messages as `.eml` files and place them in one directory. The assistant reads the `*.eml` files directly inside that directory and skips subfolders. A folder with no matching files produces no output. If you create test emails by hand, save them as UTF-8 without a byte-order mark so the MIME reader can recognize the first email header. In Windows PowerShell 5.1, `Set-Content -Encoding UTF8` adds that mark.
 
 ```powershell
 # Windows PowerShell
@@ -79,7 +79,7 @@ Use your provider's IMAP host and credentials. Some providers require an app pas
 # Windows PowerShell
 $env:IMAP_HOST = "imap.example.com"
 $env:IMAP_USER = "you@example.com"
-$env:IMAP_PASSWORD = "your-app-password"
+$env:IMAP_PASSWORD = 'your-app-password'
 .\.venv\Scripts\python.exe -X utf8 assistant.py --imap
 ```
 
@@ -95,7 +95,7 @@ set "IMAP_PASSWORD=your-app-password"
 # macOS or Linux
 export IMAP_HOST="imap.example.com"
 export IMAP_USER="you@example.com"
-export IMAP_PASSWORD="your-app-password"
+export IMAP_PASSWORD='your-app-password'
 ./.venv/bin/python -X utf8 assistant.py --imap
 ```
 
@@ -106,7 +106,8 @@ IMAP opens `INBOX` read-only over TLS and fetches messages without marking them 
 | `--mode retrieval` | Default. Group the inbox before summarizing. |
 | `--search ann` | Default retrieval backend. Use HNSW to find candidates, then rerank with exact cosine similarity. |
 | `--search exact` / `--search legacy` | Compare with exact search or the earlier TF-IDF method in retrieval mode. |
-| `--mode ai` | Run the per-email baseline. With `--imap`, use `--db preview.sqlite` to name the local cache. |
+| `--mode ai` | Run the per-email baseline. |
+| `--db preview.sqlite` | Set the local cache file for `--mode ai --imap`. The default is `schedule.sqlite`. |
 | `--poll 300` | Repeat an IMAP scan every five minutes. The minimum is 30 seconds. Press Ctrl+C to stop. Use the per-email baseline to reuse cached readings. |
 | `--help` | Show all command-line options. |
 
@@ -115,6 +116,7 @@ IMAP opens `INBOX` read-only over TLS and fetches messages without marking them 
 | Problem | What to try |
 | --- | --- |
 | Python is missing or too old | Check `python --version` on Windows or `python3 --version` on macOS or Linux. Install Python 3.12 or newer and reopen the terminal. |
+| `python` opens the Microsoft Store | Install Python with **Add python.exe to PATH** enabled. If Windows still opens the Store, search Start for **Manage app execution aliases**, disable the Store's Python aliases, and reopen PowerShell. |
 | `venv` or `ensurepip` is unavailable on Linux | Install the virtual environment package for your Python version using your distribution's package manager, such as `python3-venv` for the default Python on Debian or Ubuntu. Then run the environment creation command again. |
 | Dependencies are missing | Run the `pip install` command through the same virtual environment interpreter used for `assistant.py`. |
 | A copied environment fails to start | Rename `.venv` to `.venv-old` and run the manual setup again from the project folder. |
@@ -131,7 +133,9 @@ IMAP opens `INBOX` read-only over TLS and fetches messages without marking them 
 
 The saved [synthetic benchmark](results/retrieval-report.md) used 120 emails. Pairwise grouping F1 increased from **83.87%** for the [per-email baseline](results/INBOX_EVALUATION.md) to **97.75%** for the retrieval-first pipeline. The retrieval-first run retained **92.5%** of the evaluated general-email facts. Review generated digests against the source when details matter.
 
-To rerun the benchmarks after installing, run the following commands through your virtual environment's Python while Ollama is running. The examples use Windows PowerShell.
+To rerun the benchmarks, use the commands below while Ollama is running. The saved runs took about 15 minutes for the baseline and 11 minutes for retrieval. Expect the scripts to overwrite benchmark JSON files in `results/`. Save a copy first if you want to compare runs.
+
+The examples use Windows PowerShell. On macOS or Linux, use `./.venv/bin/python` in place of the Windows Python path. The linked reports record earlier runs and may show commands and module paths from that project layout.
 
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 evaluate_inbox.py
